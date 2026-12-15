@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tatekata-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTatekata",
+  "ontologySha256": "feadd87c4e4b508b6c34abe64194e76edc6d590ec5badbef8c3dda46799c9f60",
+  "ontologyMetadataSha256": "fec09a9b55c1ab18c29c38d99f8a3916a66321625498e377b1feef244b88f740",
+  "sdkTreeSha256": "f0cc5b419ca6b40feb0240ae413a81e42429a53e8054381a6f2370c807c7a547",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "afc396463ad9db5dc3598ccd5aa17bbb03025e5bd1527452854ef646de1856fa"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a51367166b69636b125312e5fc7ebd3040f6003b15cc4bf3428acd161cf2e49c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7477d47e734a96bdc6377cf93690a68a5429969895811dc510001c5f711e283f"
+    },
+    {
+      "path": "sdk/ontology/actions/assignRobotToStep.ts",
+      "sha256": "fd6ac414b2a8d7c41e3949a9d71c7c48ff4d842634a5c4b6cf56dd7d7c42f0d5"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateDepositField.ts",
+      "sha256": "ae3dca6d0609f13382e39b4c80c19386c61fb5f7d9b31de8877f6f6401e8122f"
+    },
+    {
+      "path": "sdk/ontology/actions/completeConstructionStep.ts",
+      "sha256": "05a814516cf21f1f0b5ac84cbd8e23c890942ce69a963c9329e22ccdac55aa4e"
+    },
+    {
+      "path": "sdk/ontology/actions/qualifyWeldProcedure.ts",
+      "sha256": "830b8e82ba4053907848de60404fb6d97b72b58142f344bddeb498ff69c19059"
+    },
+    {
+      "path": "sdk/ontology/actions/runThermalSimulation.ts",
+      "sha256": "06c04e5b78059e08e24191e427d2ee56847bb75c69fbc5d3d2d25c85a3d8a331"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7e3205aeae8ee6444fc78aca1475818ac2afae18778ab4821d3a946d481456c1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4fcf5ede9fac40b88228d6ce846335fb4ab38db10e38137d77db3b8465302289"
+    },
+    {
+      "path": "sdk/ontology/objects/ConstructionStep.ts",
+      "sha256": "c34ce056b91baba6d09f1d5c652c2787ec0959ee5738c55d39812a70d4085cbd"
+    },
+    {
+      "path": "sdk/ontology/objects/DepositField.ts",
+      "sha256": "cdceb1182ea5db1142cec6a48482a4576802fcbe4e76848f9675b1f7971d1aac"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessFixture.ts",
+      "sha256": "1f02eb0048471d1f002f40c22eb958bd66c10d578b711b79910c6a1345284c00"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotOperation.ts",
+      "sha256": "0ed7e25684a8f8e55961043bfdcc58edba8f836497d912b06150ab4f68806d29"
+    },
+    {
+      "path": "sdk/ontology/objects/ThermalSimulation.ts",
+      "sha256": "3be868d842ad78d5cfc7d8af6d04431c050c620d65ead0efeca2eaa2df4765fb"
+    },
+    {
+      "path": "sdk/ontology/objects/WeldField.ts",
+      "sha256": "98cbb50ef77a3b8240494a143252e84f4bc19d870d5343666df6619561153081"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
