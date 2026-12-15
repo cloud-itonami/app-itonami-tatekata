@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tatekata
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tatekataroboticconstruction.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tatekata")
+  (:iri-base "https://itonami.cloud/ns/tatekata-robotic-construction#")
+
+  (class :tatekata-robotic-construction/ConstructionStep
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-robotic-construction/DomainGovernedArtifact])
+    (:primary-key :tatekata-robotic-construction/entityId)
+    (:required [:tatekata-robotic-construction/entityId :tatekata-robotic-construction/stepIndex :tatekata-robotic-construction/xCoordinate :tatekata-robotic-construction/yCoordinate :tatekata-robotic-construction/zCoordinate :tatekata-robotic-construction/assignedRobotId :tatekata-robotic-construction/isCompleted])
+    (:invariant "Every construction step must have exactly one assigned robot operation before execution begins.")
+    (:meaning "orchestrator"))
+
+  (class :tatekata-robotic-construction/RobotOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-robotic-construction/DomainGovernedArtifact])
+    (:primary-key :tatekata-robotic-construction/entityId)
+    (:required [:tatekata-robotic-construction/entityId :tatekata-robotic-construction/robotId :tatekata-robotic-construction/operationType :tatekata-robotic-construction/toolHeadId :tatekata-robotic-construction/speedMmPerSec :tatekata-robotic-construction/isActive :tatekata-robotic-construction/timestamp])
+    (:invariant "Layer height must be positive and extrusion width must be positive; total layers must be at least one.")
+    (:meaning "material-process"))
+
+  (class :tatekata-robotic-construction/DepositField
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-robotic-construction/DomainGovernedArtifact])
+    (:primary-key :tatekata-robotic-construction/entityId)
+    (:required [:tatekata-robotic-construction/entityId :tatekata-robotic-construction/layerHeightMm :tatekata-robotic-construction/extrusionWidthMm :tatekata-robotic-construction/flowRateLitersPerMin :tatekata-robotic-construction/totalLayers :tatekata-robotic-construction/isCalibrated :tatekata-robotic-construction/timestamp])
+    (:invariant "Current amperage and voltage must both be positive; bead count must be at least one.")
+    (:meaning "material-process"))
+
+  (class :tatekata-robotic-construction/WeldField
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-robotic-construction/DomainGovernedArtifact])
+    (:primary-key :tatekata-robotic-construction/entityId)
+    (:required [:tatekata-robotic-construction/entityId :tatekata-robotic-construction/weldType :tatekata-robotic-construction/currentAmperage :tatekata-robotic-construction/voltage :tatekata-robotic-construction/beadCount :tatekata-robotic-construction/isQualified :tatekata-robotic-construction/timestamp])
+    (:invariant "Grid sizes must be positive integers; the solver must converge before results are accepted.")
+    (:meaning "simulation"))
+
+  (class :tatekata-robotic-construction/ThermalSimulation
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-robotic-construction/DomainGovernedArtifact])
+    (:primary-key :tatekata-robotic-construction/entityId)
+    (:required [:tatekata-robotic-construction/entityId :tatekata-robotic-construction/gridSizeX :tatekata-robotic-construction/gridSizeY :tatekata-robotic-construction/maxTemperatureCelsius :tatekata-robotic-construction/coolingRateCelsiusPerSec :tatekata-robotic-construction/isConverged :tatekata-robotic-construction/timestamp])
+    (:invariant "Each robot operation must reference a valid robot and tool head; speed must be positive.")
+    (:meaning "execution-plan"))
+
+  (class :tatekata-robotic-construction/ProcessFixture
+    (:extends [:kotoba/Resource])
+    (:implements [:tatekata-robotic-construction/DomainGovernedArtifact])
+    (:primary-key :tatekata-robotic-construction/entityId)
+    (:required [:tatekata-robotic-construction/entityId :tatekata-robotic-construction/fixtureName :tatekata-robotic-construction/isSynthetic :tatekata-robotic-construction/dataPointCount :tatekata-robotic-construction/timestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A synthetic or real process data fixture used for test coverage and validation of construction process math."))
+
+  (relation :tatekata-robotic-construction/stepAssignedRobotOperation
+    (:from :tatekata-robotic-construction/ConstructionStep)
+    (:to :tatekata-robotic-construction/RobotOperation)
+    (:foreign-key :tatekata-robotic-construction/entityId))
+
+  (relation :tatekata-robotic-construction/depositFieldUsedByStep
+    (:from :tatekata-robotic-construction/ConstructionStep)
+    (:to :tatekata-robotic-construction/DepositField)
+    (:foreign-key :tatekata-robotic-construction/entityId))
+
+  (relation :tatekata-robotic-construction/weldFieldAppliedToStep
+    (:from :tatekata-robotic-construction/ConstructionStep)
+    (:to :tatekata-robotic-construction/WeldField)
+    (:foreign-key :tatekata-robotic-construction/entityId))
+
+  (relation :tatekata-robotic-construction/thermalSimValidatesDeposit
+    (:from :tatekata-robotic-construction/ThermalSimulation)
+    (:to :tatekata-robotic-construction/DepositField)
+    (:foreign-key :tatekata-robotic-construction/entityId))
+
+  (relation :tatekata-robotic-construction/processFixtureCoversStep
+    (:from :tatekata-robotic-construction/ProcessFixture)
+    (:to :tatekata-robotic-construction/ConstructionStep)
+    (:foreign-key :tatekata-robotic-construction/entityId))
+
+  (action :tatekata-robotic-construction/assign-robot-to-step
+    (:target :tatekata-robotic-construction/ConstructionStep)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a robot to a construction step by setting the assignedRobotId property and marking the step as ready for execution."))
+
+  (action :tatekata-robotic-construction/calibrate-deposit-field
+    (:target :tatekata-robotic-construction/DepositField)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a concrete deposition field as calibrated after parameter validation, enabling it for use in construction steps."))
+
+  (action :tatekata-robotic-construction/qualify-weld-procedure
+    (:target :tatekata-robotic-construction/WeldField)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a weld material-process field as qualified after passing welding procedure qualification testing."))
+
+  (action :tatekata-robotic-construction/run-thermal-simulation
+    (:target :tatekata-robotic-construction/ThermalSimulation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers execution of the 2-D FDM heat-conduction PDE solver for a given deposit field configuration."))
+
+  (action :tatekata-robotic-construction/complete-construction-step
+    (:target :tatekata-robotic-construction/ConstructionStep)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a construction step as completed after all robot operations and material processes have been verified."))
+
+)
