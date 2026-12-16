@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignRobotToStep {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedRobotId: {
-      displayName: 'AssignedRobotId';
+    calibrationStatus: {
+      displayName: 'CalibrationStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -47,17 +53,29 @@ export namespace assignRobotToStep {
       nullable: false;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    stepIndex: {
-      displayName: 'StepIndex';
+    lastCalibratedAt: {
+      displayName: 'LastCalibratedAt';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    robotId: {
+      displayName: 'RobotId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -71,31 +89,15 @@ export namespace assignRobotToStep {
       nullable: false;
       type: 'string';
     };
-    xCoordinate: {
-      displayName: 'XCoordinate';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    yCoordinate: {
-      displayName: 'YCoordinate';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    zCoordinate: {
-      displayName: 'ZCoordinate';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
   };
 
   /**
-   * Assigns a robot to a construction step by setting the assignedRobotId property and marking the step as ready for execution.
+   * Assigns a robot to a construction step, setting calibration status and execution mode.
    */
   export interface Params {
-    readonly assignedRobotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly calibrationStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,25 +109,23 @@ export namespace assignRobotToStep {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastCalibratedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly stepIndex: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly robotId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly xCoordinate: ActionParam.PrimitiveType<'double'>;
-
-    readonly yCoordinate: ActionParam.PrimitiveType<'double'>;
-
-    readonly zCoordinate?: ActionParam.PrimitiveType<'double'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a robot to a construction step by setting the assignedRobotId property and marking the step as ready for execution.
+     * Assigns a robot to a construction step, setting calibration status and execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignRobotToStep.Params,
@@ -140,33 +140,33 @@ export namespace assignRobotToStep {
 }
 
 /**
- * Assigns a robot to a construction step by setting the assignedRobotId property and marking the step as ready for execution.
+ * Assigns a robot to a construction step, setting calibration status and execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assignedRobotId]
+ * @param {ActionParam.PrimitiveType<"string">} calibrationStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"integer">} stepIndex
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastCalibratedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} robotId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} xCoordinate
- * @param {ActionParam.PrimitiveType<"double">} yCoordinate
- * @param {ActionParam.PrimitiveType<"double">} [zCoordinate]
  */
 export interface assignRobotToStep extends ActionDefinition<assignRobotToStep.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignRobotToStep';
-    description: 'Assigns a robot to a construction step by setting the assignedRobotId property and marking the step as ready for execution.';
+    description: 'Assigns a robot to a construction step, setting calibration status and execution mode.';
     displayName: 'Assign Robot to Step';
     modifiedEntities: {
-      ConstructionStep: {
+      RobotOperation: {
         created: true;
         modified: false;
       };

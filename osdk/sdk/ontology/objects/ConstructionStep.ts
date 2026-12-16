@@ -2,9 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RobotOperation } from './RobotOperation.js';
-import type { DepositField } from './DepositField.js';
-import type { WeldField } from './WeldField.js';
+import type { ThermalSimulation } from './ThermalSimulation.js';
 import type { ProcessFixture } from './ProcessFixture.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,13 +21,16 @@ import type {
 
 export namespace ConstructionStep {
   export type PropertyKeys =
-    | 'assignedRobotId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stepIndex'
     | 'updatedAt'
     | 'validationDigest'
@@ -35,25 +39,32 @@ export namespace ConstructionStep {
     | 'zCoordinate';
 
   export interface Links {
-    readonly depositFields: DepositField.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly processFixture: $SingleLinkAccessor<ProcessFixture>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly robotOperations: RobotOperation.ObjectSet;
-    readonly weldFields: WeldField.ObjectSet;
+    readonly thermalSimulations: ThermalSimulation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedRobotId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedRobotId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationSeconds'
+     */
+    readonly durationSeconds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -84,6 +95,18 @@ export namespace ConstructionStep {
      *   display name: 'IsCompleted'
      */
     readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +173,7 @@ export interface ConstructionStep extends $ObjectTypeDefinition {
     strictProps: ConstructionStep.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConstructionStep';
-    description: 'A single 4D construction step in the robotic build sequence, assigning a robot to execute material deposition or welding at a spatial location.';
+    description: 'A 4D construction step in the giemon factory robotic build sequence, tracking spatial coordinates, timing, and assigned robot.';
     displayName: 'Construction Step';
     icon: {
       type: 'blueprint';
@@ -159,16 +182,17 @@ export interface ConstructionStep extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      depositFields: $ObjectMetadata.Link<DepositField, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       processFixture: $ObjectMetadata.Link<ProcessFixture, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       robotOperations: $ObjectMetadata.Link<RobotOperation, true>;
-      weldFields: $ObjectMetadata.Link<WeldField, true>;
+      thermalSimulations: $ObjectMetadata.Link<ThermalSimulation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,15 +201,21 @@ export interface ConstructionStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedRobotId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedRobotId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationSeconds'
+       */
+      durationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,6 +246,18 @@ export interface ConstructionStep extends $ObjectTypeDefinition {
        *   display name: 'IsCompleted'
        */
       isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

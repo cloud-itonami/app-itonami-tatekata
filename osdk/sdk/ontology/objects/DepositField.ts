@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConstructionStep } from './ConstructionStep.js';
-import type { ThermalSimulation } from './ThermalSimulation.js';
+import type { RobotOperation } from './RobotOperation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +17,51 @@ import type {
 
 export namespace DepositField {
   export type PropertyKeys =
+    | 'calibratedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'depositionQuality'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'extrusionWidthMm'
-    | 'flowRateLitersPerMin'
+    | 'flowRateLitersPerSecond'
     | 'governanceStatus'
     | 'isCalibrated'
-    | 'layerHeightMm'
-    | 'timestamp'
-    | 'totalLayers'
+    | 'ontologyVerificationState'
+    | 'pressureMegapascals'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constructionStep: $SingleLinkAccessor<ConstructionStep>;
-    readonly depositField: $SingleLinkAccessor<ThermalSimulation>;
+    readonly robotOperation: $SingleLinkAccessor<RobotOperation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CalibratedAt'
+     */
+    readonly calibratedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DepositionQuality'
+     */
+    readonly depositionQuality: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +83,9 @@ export namespace DepositField {
     /**
      *   property status: active
      *
-     *   display name: 'ExtrusionWidthMm'
+     *   display name: 'FlowRateLitersPerSecond'
      */
-    readonly extrusionWidthMm: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlowRateLitersPerMin'
-     */
-    readonly flowRateLitersPerMin: $PropType['double'] | undefined;
+    readonly flowRateLitersPerSecond: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +101,21 @@ export namespace DepositField {
     /**
      *   property status: active
      *
-     *   display name: 'LayerHeightMm'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly layerHeightMm: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Timestamp'
+     *   display name: 'PressureMegapascals'
      */
-    readonly timestamp: $PropType['timestamp'] | undefined;
+    readonly pressureMegapascals: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalLayers'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalLayers: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +158,8 @@ export interface DepositField extends $ObjectTypeDefinition {
     strictProps: DepositField.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DepositField';
-    description: 'A material-process field representing concrete deposition parameters and spatial distribution for 3D printing-style construction.';
-    displayName: 'Concrete Deposition Field';
+    description: 'A concrete-deposition material-process field tracking flow rate, pressure, and deposition quality for robotic concrete placement.';
+    displayName: 'Deposit Field';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +167,13 @@ export interface DepositField extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constructionStep: $ObjectMetadata.Link<ConstructionStep, false>;
-      depositField: $ObjectMetadata.Link<ThermalSimulation, false>;
+      robotOperation: $ObjectMetadata.Link<RobotOperation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +182,27 @@ export interface DepositField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CalibratedAt'
+       */
+      calibratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DepositionQuality'
+       */
+      depositionQuality: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +224,9 @@ export interface DepositField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExtrusionWidthMm'
+       *   display name: 'FlowRateLitersPerSecond'
        */
-      extrusionWidthMm: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlowRateLitersPerMin'
-       */
-      flowRateLitersPerMin: $PropertyDef<'double', 'nullable', 'single'>;
+      flowRateLitersPerSecond: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +242,21 @@ export interface DepositField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LayerHeightMm'
+       *   display name: 'OntologyVerificationState'
        */
-      layerHeightMm: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Timestamp'
+       *   display name: 'PressureMegapascals'
        */
-      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      pressureMegapascals: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalLayers'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalLayers: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

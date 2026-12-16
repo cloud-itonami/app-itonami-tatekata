@@ -11,23 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace qualifyWeldProcedure {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    beadCount: {
-      displayName: 'BeadCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentAmperage: {
-      displayName: 'CurrentAmperage';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,17 +47,41 @@ export namespace qualifyWeldProcedure {
       nullable: false;
       type: 'string';
     };
-    isQualified: {
-      displayName: 'IsQualified';
+    heatAffectedZoneDepth: {
+      displayName: 'HeatAffectedZoneDepth';
       multiplicity: false;
       nullable: true;
+      type: 'double';
+    };
+    isProcedureQualified: {
+      displayName: 'IsProcedureQualified';
+      multiplicity: false;
+      nullable: false;
       type: 'boolean';
     };
-    timestamp: {
-      displayName: 'Timestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    qualifiedAt: {
+      displayName: 'QualifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    thermalInputJoules: {
+      displayName: 'ThermalInputJoules';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,14 +95,8 @@ export namespace qualifyWeldProcedure {
       nullable: false;
       type: 'string';
     };
-    voltage: {
-      displayName: 'Voltage';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    weldType: {
-      displayName: 'WeldType';
+    weldProcedureId: {
+      displayName: 'WeldProcedureId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +104,12 @@ export namespace qualifyWeldProcedure {
   };
 
   /**
-   * Marks a weld material-process field as qualified after passing welding procedure qualification testing.
+   * Qualifies a weld procedure by setting qualification status and recording thermal input parameters.
    */
   export interface Params {
-    readonly beadCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly currentAmperage: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,23 +119,29 @@ export namespace qualifyWeldProcedure {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isQualified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly heatAffectedZoneDepth?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly timestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isProcedureQualified: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly qualifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly thermalInputJoules: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly voltage: ActionParam.PrimitiveType<'double'>;
-
-    readonly weldType: ActionParam.PrimitiveType<'string'>;
+    readonly weldProcedureId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a weld material-process field as qualified after passing welding procedure qualification testing.
+     * Qualifies a weld procedure by setting qualification status and recording thermal input parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: qualifyWeldProcedure.Params,
@@ -140,30 +156,32 @@ export namespace qualifyWeldProcedure {
 }
 
 /**
- * Marks a weld material-process field as qualified after passing welding procedure qualification testing.
+ * Qualifies a weld procedure by setting qualification status and recording thermal input parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [beadCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} currentAmperage
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isQualified]
- * @param {ActionParam.PrimitiveType<"timestamp">} [timestamp]
+ * @param {ActionParam.PrimitiveType<"double">} [heatAffectedZoneDepth]
+ * @param {ActionParam.PrimitiveType<"boolean">} isProcedureQualified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [qualifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} thermalInputJoules
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} voltage
- * @param {ActionParam.PrimitiveType<"string">} weldType
+ * @param {ActionParam.PrimitiveType<"string">} weldProcedureId
  */
 export interface qualifyWeldProcedure extends ActionDefinition<qualifyWeldProcedure.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'qualifyWeldProcedure';
-    description: 'Marks a weld material-process field as qualified after passing welding procedure qualification testing.';
+    description: 'Qualifies a weld procedure by setting qualification status and recording thermal input parameters.';
     displayName: 'Qualify Weld Procedure';
     modifiedEntities: {
       WeldField: {

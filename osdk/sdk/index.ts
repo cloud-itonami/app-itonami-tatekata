@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ConstructionStep,
   DepositField,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ProcessFixture,
   RobotOperation,
   ThermalSimulation,

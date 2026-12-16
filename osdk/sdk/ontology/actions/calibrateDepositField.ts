@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace calibrateDepositField {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    calibratedAt: {
+      displayName: 'CalibratedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    depositionQuality: {
+      displayName: 'DepositionQuality';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,14 +53,8 @@ export namespace calibrateDepositField {
       nullable: false;
       type: 'string';
     };
-    extrusionWidthMm: {
-      displayName: 'ExtrusionWidthMm';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    flowRateLitersPerMin: {
-      displayName: 'FlowRateLitersPerMin';
+    flowRateLitersPerSecond: {
+      displayName: 'FlowRateLitersPerSecond';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -59,23 +71,23 @@ export namespace calibrateDepositField {
       nullable: true;
       type: 'boolean';
     };
-    layerHeightMm: {
-      displayName: 'LayerHeightMm';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pressureMegapascals: {
+      displayName: 'PressureMegapascals';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    timestamp: {
-      displayName: 'Timestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    totalLayers: {
-      displayName: 'TotalLayers';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +104,16 @@ export namespace calibrateDepositField {
   };
 
   /**
-   * Marks a concrete deposition field as calibrated after parameter validation, enabling it for use in construction steps.
+   * Calibrates a concrete-deposition field by updating flow rate, pressure, and calibration status.
    */
   export interface Params {
+    readonly calibratedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly depositionQuality: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,19 +121,17 @@ export namespace calibrateDepositField {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly extrusionWidthMm: ActionParam.PrimitiveType<'double'>;
-
-    readonly flowRateLitersPerMin: ActionParam.PrimitiveType<'double'>;
+    readonly flowRateLitersPerSecond: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isCalibrated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly layerHeightMm: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly timestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly pressureMegapascals: ActionParam.PrimitiveType<'double'>;
 
-    readonly totalLayers?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace calibrateDepositField {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a concrete deposition field as calibrated after parameter validation, enabling it for use in construction steps.
+     * Calibrates a concrete-deposition field by updating flow rate, pressure, and calibration status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: calibrateDepositField.Params,
@@ -140,30 +156,32 @@ export namespace calibrateDepositField {
 }
 
 /**
- * Marks a concrete deposition field as calibrated after parameter validation, enabling it for use in construction steps.
+ * Calibrates a concrete-deposition field by updating flow rate, pressure, and calibration status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [calibratedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} depositionQuality
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} extrusionWidthMm
- * @param {ActionParam.PrimitiveType<"double">} flowRateLitersPerMin
+ * @param {ActionParam.PrimitiveType<"double">} flowRateLitersPerSecond
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isCalibrated]
- * @param {ActionParam.PrimitiveType<"double">} layerHeightMm
- * @param {ActionParam.PrimitiveType<"timestamp">} [timestamp]
- * @param {ActionParam.PrimitiveType<"integer">} [totalLayers]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} pressureMegapascals
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface calibrateDepositField extends ActionDefinition<calibrateDepositField.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'calibrateDepositField';
-    description: 'Marks a concrete deposition field as calibrated after parameter validation, enabling it for use in construction steps.';
+    description: 'Calibrates a concrete-deposition field by updating flow rate, pressure, and calibration status.';
     displayName: 'Calibrate Deposit Field';
     modifiedEntities: {
       DepositField: {

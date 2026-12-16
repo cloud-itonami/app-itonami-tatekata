@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ConstructionStep } from './ConstructionStep.js';
+import type { DepositField } from './DepositField.js';
+import type { WeldField } from './WeldField.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +19,39 @@ import type {
 
 export namespace RobotOperation {
   export type PropertyKeys =
+    | 'calibrationStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'operationType'
+    | 'lastCalibratedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'robotId'
-    | 'speedMmPerSec'
-    | 'timestamp'
-    | 'toolHeadId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly constructionStep: $SingleLinkAccessor<ConstructionStep>;
+    readonly depositFields: DepositField.ObjectSet;
+    readonly weldFields: WeldField.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CalibrationStatus'
+     */
+    readonly calibrationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +85,27 @@ export namespace RobotOperation {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastCalibratedAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastCalibratedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RobotId'
      */
     readonly robotId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SpeedMmPerSec'
-     */
-    readonly speedMmPerSec: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Timestamp'
-     */
-    readonly timestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ToolHeadId'
-     */
-    readonly toolHeadId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +148,7 @@ export interface RobotOperation extends $ObjectTypeDefinition {
     strictProps: RobotOperation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RobotOperation';
-    description: 'A robot operation sequence entry defining the motion and tooling parameters for a robot executing a construction step.';
+    description: 'A robot operation record assigning a specific robot to a construction step, tracking calibration state and execution mode.';
     displayName: 'Robot Operation';
     icon: {
       type: 'blueprint';
@@ -153,18 +157,32 @@ export interface RobotOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       constructionStep: $ObjectMetadata.Link<ConstructionStep, false>;
+      depositFields: $ObjectMetadata.Link<DepositField, true>;
+      weldFields: $ObjectMetadata.Link<WeldField, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CalibrationStatus'
+       */
+      calibrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +216,27 @@ export interface RobotOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastCalibratedAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastCalibratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'OntologyVerificationState'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RobotId'
        */
       robotId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SpeedMmPerSec'
-       */
-      speedMmPerSec: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Timestamp'
-       */
-      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ToolHeadId'
-       */
-      toolHeadId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
