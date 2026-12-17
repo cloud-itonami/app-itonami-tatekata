@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DepositField } from './DepositField.js';
+import type { ConstructionStep } from './ConstructionStep.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +17,8 @@ import type {
 
 export namespace ThermalSimulation {
   export type PropertyKeys =
-    | 'coolingRateCelsiusPerSec'
+    | 'canonicalTargetId'
+    | 'convergenceTolerance'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,21 +28,29 @@ export namespace ThermalSimulation {
     | 'gridSizeY'
     | 'isConverged'
     | 'maxTemperatureCelsius'
-    | 'timestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'simulatedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly thermalSimulations: DepositField.ObjectSet;
+    readonly constructionStep: $SingleLinkAccessor<ConstructionStep>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoolingRateCelsiusPerSec'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coolingRateCelsiusPerSec: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConvergenceTolerance'
+     */
+    readonly convergenceTolerance: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +108,21 @@ export namespace ThermalSimulation {
     /**
      *   property status: active
      *
-     *   display name: 'Timestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly timestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SimulatedAt'
+     */
+    readonly simulatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface ThermalSimulation extends $ObjectTypeDefinition {
     strictProps: ThermalSimulation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThermalSimulation';
-    description: 'A 2-D FDM heat-conduction PDE simulation result capturing thermal behavior during robotic construction.';
+    description: 'A 2-D finite-difference heat-conduction PDE simulation result for thermal analysis of construction materials.';
     displayName: 'Thermal Simulation';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface ThermalSimulation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      thermalSimulations: $ObjectMetadata.Link<DepositField, true>;
+      constructionStep: $ObjectMetadata.Link<ConstructionStep, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,15 @@ export interface ThermalSimulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoolingRateCelsiusPerSec'
+       *   display name: 'CanonicalTargetId'
        */
-      coolingRateCelsiusPerSec: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConvergenceTolerance'
+       */
+      convergenceTolerance: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +255,21 @@ export interface ThermalSimulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Timestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SimulatedAt'
+       */
+      simulatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeConstructionStep {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedRobotId: {
-      displayName: 'AssignedRobotId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -22,6 +22,12 @@ export namespace completeConstructionStep {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    durationSeconds: {
+      displayName: 'DurationSeconds';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -52,6 +58,18 @@ export namespace completeConstructionStep {
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     stepIndex: {
       displayName: 'StepIndex';
@@ -92,12 +110,14 @@ export namespace completeConstructionStep {
   };
 
   /**
-   * Marks a construction step as completed after all robot operations and material processes have been verified.
+   * Marks a construction step as completed and records the completion timestamp.
    */
   export interface Params {
-    readonly assignedRobotId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly durationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -108,6 +128,10 @@ export namespace completeConstructionStep {
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly stepIndex: ActionParam.PrimitiveType<'integer'>;
 
@@ -125,7 +149,7 @@ export namespace completeConstructionStep {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a construction step as completed after all robot operations and material processes have been verified.
+     * Marks a construction step as completed and records the completion timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeConstructionStep.Params,
@@ -140,19 +164,22 @@ export namespace completeConstructionStep {
 }
 
 /**
- * Marks a construction step as completed after all robot operations and material processes have been verified.
+ * Marks a construction step as completed and records the completion timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assignedRobotId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [durationSeconds]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} stepIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace completeConstructionStep {
 export interface completeConstructionStep extends ActionDefinition<completeConstructionStep.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeConstructionStep';
-    description: 'Marks a construction step as completed after all robot operations and material processes have been verified.';
+    description: 'Marks a construction step as completed and records the completion timestamp.';
     displayName: 'Complete Construction Step';
     modifiedEntities: {
       ConstructionStep: {

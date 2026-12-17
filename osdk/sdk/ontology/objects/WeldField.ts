@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConstructionStep } from './ConstructionStep.js';
+import type { RobotOperation } from './RobotOperation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +17,39 @@ import type {
 
 export namespace WeldField {
   export type PropertyKeys =
-    | 'beadCount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentAmperage'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isQualified'
-    | 'timestamp'
+    | 'heatAffectedZoneDepth'
+    | 'isProcedureQualified'
+    | 'ontologyVerificationState'
+    | 'qualifiedAt'
+    | 'repositoryAnchorId'
+    | 'thermalInputJoules'
     | 'updatedAt'
     | 'validationDigest'
-    | 'voltage'
-    | 'weldType';
+    | 'weldProcedureId';
 
   export interface Links {
-    readonly constructionStep: $SingleLinkAccessor<ConstructionStep>;
+    readonly robotOperation: $SingleLinkAccessor<RobotOperation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BeadCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly beadCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentAmperage'
-     */
-    readonly currentAmperage: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +77,39 @@ export namespace WeldField {
     /**
      *   property status: active
      *
-     *   display name: 'IsQualified'
+     *   display name: 'HeatAffectedZoneDepth'
      */
-    readonly isQualified: $PropType['boolean'] | undefined;
+    readonly heatAffectedZoneDepth: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Timestamp'
+     *   display name: 'IsProcedureQualified'
      */
-    readonly timestamp: $PropType['timestamp'] | undefined;
+    readonly isProcedureQualified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QualifiedAt'
+     */
+    readonly qualifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThermalInputJoules'
+     */
+    readonly thermalInputJoules: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -105,15 +125,9 @@ export namespace WeldField {
     /**
      *   property status: active
      *
-     *   display name: 'Voltage'
+     *   display name: 'WeldProcedureId'
      */
-    readonly voltage: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WeldType'
-     */
-    readonly weldType: $PropType['string'] | undefined;
+    readonly weldProcedureId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,8 +158,8 @@ export interface WeldField extends $ObjectTypeDefinition {
     strictProps: WeldField.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WeldField';
-    description: 'A material-process field representing welding parameters and bead geometry for joining structural elements.';
-    displayName: 'Weld Material-Process Field';
+    description: 'A weld material-process field tracking weld parameters, qualified procedures, and thermal input for robotic welding operations.';
+    displayName: 'Weld Field';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +167,13 @@ export interface WeldField extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constructionStep: $ObjectMetadata.Link<ConstructionStep, false>;
+      robotOperation: $ObjectMetadata.Link<RobotOperation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,21 +182,15 @@ export interface WeldField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BeadCount'
+       *   display name: 'CanonicalTargetId'
        */
-      beadCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentAmperage'
-       */
-      currentAmperage: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +218,39 @@ export interface WeldField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsQualified'
+       *   display name: 'HeatAffectedZoneDepth'
        */
-      isQualified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      heatAffectedZoneDepth: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Timestamp'
+       *   display name: 'IsProcedureQualified'
        */
-      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isProcedureQualified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QualifiedAt'
+       */
+      qualifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThermalInputJoules'
+       */
+      thermalInputJoules: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,15 +266,9 @@ export interface WeldField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Voltage'
+       *   display name: 'WeldProcedureId'
        */
-      voltage: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WeldType'
-       */
-      weldType: $PropertyDef<'string', 'nullable', 'single'>;
+      weldProcedureId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WeldField';
     status: 'ACTIVE';

@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runThermalSimulation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coolingRateCelsiusPerSec: {
-      displayName: 'CoolingRateCelsiusPerSec';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    convergenceTolerance: {
+      displayName: 'ConvergenceTolerance';
       multiplicity: false;
       nullable: true;
       type: 'double';
@@ -71,8 +77,20 @@ export namespace runThermalSimulation {
       nullable: false;
       type: 'double';
     };
-    timestamp: {
-      displayName: 'Timestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    simulatedAt: {
+      displayName: 'SimulatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -92,10 +110,12 @@ export namespace runThermalSimulation {
   };
 
   /**
-   * Triggers execution of the 2-D FDM heat-conduction PDE solver for a given deposit field configuration.
+   * Initiates a 2-D FDM heat-conduction PDE simulation with specified grid size and convergence tolerance.
    */
   export interface Params {
-    readonly coolingRateCelsiusPerSec?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly convergenceTolerance?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -115,7 +135,11 @@ export namespace runThermalSimulation {
 
     readonly maxTemperatureCelsius: ActionParam.PrimitiveType<'double'>;
 
-    readonly timestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly simulatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace runThermalSimulation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers execution of the 2-D FDM heat-conduction PDE solver for a given deposit field configuration.
+     * Initiates a 2-D FDM heat-conduction PDE simulation with specified grid size and convergence tolerance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runThermalSimulation.Params,
@@ -140,13 +164,14 @@ export namespace runThermalSimulation {
 }
 
 /**
- * Triggers execution of the 2-D FDM heat-conduction PDE solver for a given deposit field configuration.
+ * Initiates a 2-D FDM heat-conduction PDE simulation with specified grid size and convergence tolerance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [coolingRateCelsiusPerSec]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [convergenceTolerance]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -156,14 +181,16 @@ export namespace runThermalSimulation {
  * @param {ActionParam.PrimitiveType<"integer">} gridSizeY
  * @param {ActionParam.PrimitiveType<"boolean">} [isConverged]
  * @param {ActionParam.PrimitiveType<"double">} maxTemperatureCelsius
- * @param {ActionParam.PrimitiveType<"timestamp">} [timestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [simulatedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runThermalSimulation extends ActionDefinition<runThermalSimulation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runThermalSimulation';
-    description: 'Triggers execution of the 2-D FDM heat-conduction PDE solver for a given deposit field configuration.';
+    description: 'Initiates a 2-D FDM heat-conduction PDE simulation with specified grid size and convergence tolerance.';
     displayName: 'Run Thermal Simulation';
     modifiedEntities: {
       ThermalSimulation: {

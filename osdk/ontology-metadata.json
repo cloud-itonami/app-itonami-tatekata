@@ -2,21 +2,30 @@
   "actionTypes": {
     "assign-robot-to-step": {
       "apiName": "assign-robot-to-step",
-      "description": "Assigns a robot to a construction step by setting the assignedRobotId property and marking the step as ready for execution.",
+      "description": "Assigns a robot to a construction step, setting calibration status and execution mode.",
       "displayName": "Assign Robot to Step",
       "operations": [
         {
-          "objectTypeApiName": "ConstructionStep",
+          "objectTypeApiName": "RobotOperation",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "assignedRobotId": {
+        "calibrationStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssignedRobotId",
+          "displayName": "CalibrationStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -109,21 +118,39 @@
             }
           }
         },
-        "isCompleted": {
+        "lastCalibratedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsCompleted",
+          "displayName": "LastCalibratedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "stepIndex": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StepIndex",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "robotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RobotId",
           "required": true,
           "typeClasses": []
         },
@@ -144,33 +171,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "xCoordinate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "XCoordinate",
-          "required": true,
-          "typeClasses": []
-        },
-        "yCoordinate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "YCoordinate",
-          "required": true,
-          "typeClasses": []
-        },
-        "zCoordinate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ZCoordinate",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.assign-robot-to-step",
@@ -178,7 +178,7 @@
     },
     "calibrate-deposit-field": {
       "apiName": "calibrate-deposit-field",
-      "description": "Marks a concrete deposition field as calibrated after parameter validation, enabling it for use in construction steps.",
+      "description": "Calibrates a concrete-deposition field by updating flow rate, pressure, and calibration status.",
       "displayName": "Calibrate Deposit Field",
       "operations": [
         {
@@ -187,12 +187,39 @@
         }
       ],
       "parameters": {
+        "calibratedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CalibratedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "depositionQuality": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DepositionQuality",
           "required": true,
           "typeClasses": []
         },
@@ -241,21 +268,12 @@
             }
           }
         },
-        "extrusionWidthMm": {
+        "flowRateLitersPerSecond": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ExtrusionWidthMm",
-          "required": true,
-          "typeClasses": []
-        },
-        "flowRateLitersPerMin": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FlowRateLitersPerMin",
+          "displayName": "FlowRateLitersPerSecond",
           "required": true,
           "typeClasses": []
         },
@@ -303,30 +321,30 @@
           "required": false,
           "typeClasses": []
         },
-        "layerHeightMm": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pressureMegapascals": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "LayerHeightMm",
+          "displayName": "PressureMegapascals",
           "required": true,
           "typeClasses": []
         },
-        "timestamp": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Timestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "totalLayers": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TotalLayers",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +372,7 @@
     },
     "complete-construction-step": {
       "apiName": "complete-construction-step",
-      "description": "Marks a construction step as completed after all robot operations and material processes have been verified.",
+      "description": "Marks a construction step as completed and records the completion timestamp.",
       "displayName": "Complete Construction Step",
       "operations": [
         {
@@ -363,12 +381,12 @@
         }
       ],
       "parameters": {
-        "assignedRobotId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssignedRobotId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -379,6 +397,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "durationSeconds": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DurationSeconds",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -467,6 +494,24 @@
           },
           "description": "",
           "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -530,7 +575,7 @@
     },
     "qualify-weld-procedure": {
       "apiName": "qualify-weld-procedure",
-      "description": "Marks a weld material-process field as qualified after passing welding procedure qualification testing.",
+      "description": "Qualifies a weld procedure by setting qualification status and recording thermal input parameters.",
       "displayName": "Qualify Weld Procedure",
       "operations": [
         {
@@ -539,12 +584,12 @@
         }
       ],
       "parameters": {
-        "beadCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BeadCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -554,15 +599,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentAmperage": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CurrentAmperage",
           "required": true,
           "typeClasses": []
         },
@@ -646,22 +682,58 @@
             }
           }
         },
-        "isQualified": {
+        "heatAffectedZoneDepth": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HeatAffectedZoneDepth",
+          "required": false,
+          "typeClasses": []
+        },
+        "isProcedureQualified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsQualified",
+          "displayName": "IsProcedureQualified",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "timestamp": {
+        "qualifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "Timestamp",
+          "displayName": "QualifiedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "thermalInputJoules": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ThermalInputJoules",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -682,21 +754,12 @@
           "required": true,
           "typeClasses": []
         },
-        "voltage": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Voltage",
-          "required": true,
-          "typeClasses": []
-        },
-        "weldType": {
+        "weldProcedureId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "WeldType",
+          "displayName": "WeldProcedureId",
           "required": true,
           "typeClasses": []
         }
@@ -706,7 +769,7 @@
     },
     "run-thermal-simulation": {
       "apiName": "run-thermal-simulation",
-      "description": "Triggers execution of the 2-D FDM heat-conduction PDE solver for a given deposit field configuration.",
+      "description": "Initiates a 2-D FDM heat-conduction PDE simulation with specified grid size and convergence tolerance.",
       "displayName": "Run Thermal Simulation",
       "operations": [
         {
@@ -715,12 +778,21 @@
         }
       ],
       "parameters": {
-        "coolingRateCelsiusPerSec": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "convergenceTolerance": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CoolingRateCelsiusPerSec",
+          "displayName": "ConvergenceTolerance",
           "required": false,
           "typeClasses": []
         },
@@ -849,12 +921,30 @@
           "required": true,
           "typeClasses": []
         },
-        "timestamp": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "simulatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "Timestamp",
+          "displayName": "SimulatedAt",
           "required": false,
           "typeClasses": []
         },
@@ -883,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tatekata under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConstructionStep": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1005,24 +1087,16 @@
           "apiName": "robotOperations",
           "cardinality": "MANY",
           "displayName": "robotOperations",
-          "linkTypeRid": "ri.ConstructionStep.step-assigned-robot-operation.RobotOperation",
+          "linkTypeRid": "ri.ConstructionStep.construction-step-robot-operations.RobotOperation",
           "objectTypeApiName": "RobotOperation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "depositFields",
+          "apiName": "thermalSimulations",
           "cardinality": "MANY",
-          "displayName": "depositFields",
-          "linkTypeRid": "ri.ConstructionStep.deposit-field-used-by-step.DepositField",
-          "objectTypeApiName": "DepositField",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "weldFields",
-          "cardinality": "MANY",
-          "displayName": "weldFields",
-          "linkTypeRid": "ri.ConstructionStep.weld-field-applied-to-step.WeldField",
-          "objectTypeApiName": "WeldField",
+          "displayName": "thermalSimulations",
+          "linkTypeRid": "ri.ConstructionStep.construction-step-thermal-simulations.ThermalSimulation",
+          "objectTypeApiName": "ThermalSimulation",
           "status": "ACTIVE"
         },
         {
@@ -1030,8 +1104,26 @@
           "cardinality": "ONE",
           "displayName": "processFixture",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProcessFixture.process-fixture-covers-step.ConstructionStep",
+          "linkTypeRid": "ri.ProcessFixture.process-fixture-construction-steps.ConstructionStep",
           "objectTypeApiName": "ProcessFixture",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tatekata-robotic-construction-to-repository-anchor.ConstructionStep",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tatekata-robotic-construction-to-canonical-parent.ConstructionStep",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1039,7 +1131,7 @@
         "aliases": [],
         "apiName": "ConstructionStep",
         "datasources": [],
-        "description": "A single 4D construction step in the robotic build sequence, assigning a robot to execute material deposition or welding at a spatial location.",
+        "description": "A 4D construction step in the giemon factory robotic build sequence, tracking spatial coordinates, timing, and assigned robot.",
         "displayName": "Construction Step",
         "icon": {
           "color": "#2D72D2",
@@ -1049,12 +1141,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assignedRobotId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssignedRobotId",
-            "rid": "ri.ConstructionStep.assignedRobotId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConstructionStep.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1067,6 +1159,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ConstructionStep.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DurationSeconds",
+            "rid": "ri.ConstructionStep.durationSeconds",
             "status": {
               "type": "active"
             },
@@ -1127,6 +1231,30 @@
             },
             "displayName": "IsCompleted",
             "rid": "ri.ConstructionStep.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConstructionStep.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConstructionStep.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1215,7 +1343,7 @@
     "DepositField": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1224,21 +1352,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "constructionStep",
+          "apiName": "robotOperation",
           "cardinality": "ONE",
-          "displayName": "constructionStep",
+          "displayName": "robotOperation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConstructionStep.deposit-field-used-by-step.DepositField",
-          "objectTypeApiName": "ConstructionStep",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "depositField",
-          "cardinality": "ONE",
-          "displayName": "depositField",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ThermalSimulation.thermal-sim-validates-deposit.DepositField",
-          "objectTypeApiName": "ThermalSimulation",
+          "linkTypeRid": "ri.RobotOperation.robot-operation-deposit-fields.DepositField",
+          "objectTypeApiName": "RobotOperation",
           "status": "ACTIVE"
         }
       ],
@@ -1246,8 +1365,8 @@
         "aliases": [],
         "apiName": "DepositField",
         "datasources": [],
-        "description": "A material-process field representing concrete deposition parameters and spatial distribution for 3D printing-style construction.",
-        "displayName": "Concrete Deposition Field",
+        "description": "A concrete-deposition material-process field tracking flow rate, pressure, and deposition quality for robotic concrete placement.",
+        "displayName": "Deposit Field",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1256,12 +1375,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "calibratedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CalibratedAt",
+            "rid": "ri.DepositField.calibratedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DepositField.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DepositField.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "depositionQuality": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DepositionQuality",
+            "rid": "ri.DepositField.depositionQuality",
             "status": {
               "type": "active"
             },
@@ -1304,24 +1459,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "extrusionWidthMm": {
+          "flowRateLitersPerSecond": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ExtrusionWidthMm",
-            "rid": "ri.DepositField.extrusionWidthMm",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "flowRateLitersPerMin": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FlowRateLitersPerMin",
-            "rid": "ri.DepositField.flowRateLitersPerMin",
+            "displayName": "FlowRateLitersPerSecond",
+            "rid": "ri.DepositField.flowRateLitersPerSecond",
             "status": {
               "type": "active"
             },
@@ -1352,36 +1495,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "layerHeightMm": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DepositField.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pressureMegapascals": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "LayerHeightMm",
-            "rid": "ri.DepositField.layerHeightMm",
+            "displayName": "PressureMegapascals",
+            "rid": "ri.DepositField.pressureMegapascals",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "timestamp": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "Timestamp",
-            "rid": "ri.DepositField.timestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalLayers": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TotalLayers",
-            "rid": "ri.DepositField.totalLayers",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DepositField.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1422,7 +1565,7 @@
     "ProcessFixture": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1431,10 +1574,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredSteps",
+          "apiName": "constructionSteps",
           "cardinality": "MANY",
-          "displayName": "coveredSteps",
-          "linkTypeRid": "ri.ProcessFixture.process-fixture-covers-step.ConstructionStep",
+          "displayName": "constructionSteps",
+          "linkTypeRid": "ri.ProcessFixture.process-fixture-construction-steps.ConstructionStep",
           "objectTypeApiName": "ConstructionStep",
           "status": "ACTIVE"
         }
@@ -1443,7 +1586,7 @@
         "aliases": [],
         "apiName": "ProcessFixture",
         "datasources": [],
-        "description": "A synthetic or real process data fixture used for test coverage and validation of construction process math.",
+        "description": "A process fixture record used to hold and position materials during robotic construction steps.",
         "displayName": "Process Fixture",
         "icon": {
           "color": "#2D72D2",
@@ -1453,24 +1596,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ProcessFixture.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProcessFixture.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dataPointCount": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "DataPointCount",
-            "rid": "ri.ProcessFixture.dataPointCount",
+            "displayName": "CreatedAt",
+            "rid": "ri.ProcessFixture.createdAt",
             "status": {
               "type": "active"
             },
@@ -1513,12 +1656,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fixtureName": {
+          "fixtureType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FixtureName",
-            "rid": "ri.ProcessFixture.fixtureName",
+            "displayName": "FixtureType",
+            "rid": "ri.ProcessFixture.fixtureType",
             "status": {
               "type": "active"
             },
@@ -1537,24 +1680,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSynthetic": {
+          "isInUse": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSynthetic",
-            "rid": "ri.ProcessFixture.isSynthetic",
+            "displayName": "IsInUse",
+            "rid": "ri.ProcessFixture.isInUse",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "timestamp": {
+          "lastInspectedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "Timestamp",
-            "rid": "ri.ProcessFixture.timestamp",
+            "displayName": "LastInspectedAt",
+            "rid": "ri.ProcessFixture.lastInspectedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "loadCapacityKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LoadCapacityKg",
+            "rid": "ri.ProcessFixture.loadCapacityKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProcessFixture.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProcessFixture.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1595,7 +1774,7 @@
     "RobotOperation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1608,8 +1787,24 @@
           "cardinality": "ONE",
           "displayName": "constructionStep",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConstructionStep.step-assigned-robot-operation.RobotOperation",
+          "linkTypeRid": "ri.ConstructionStep.construction-step-robot-operations.RobotOperation",
           "objectTypeApiName": "ConstructionStep",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "depositFields",
+          "cardinality": "MANY",
+          "displayName": "depositFields",
+          "linkTypeRid": "ri.RobotOperation.robot-operation-deposit-fields.DepositField",
+          "objectTypeApiName": "DepositField",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "weldFields",
+          "cardinality": "MANY",
+          "displayName": "weldFields",
+          "linkTypeRid": "ri.RobotOperation.robot-operation-weld-fields.WeldField",
+          "objectTypeApiName": "WeldField",
           "status": "ACTIVE"
         }
       ],
@@ -1617,7 +1812,7 @@
         "aliases": [],
         "apiName": "RobotOperation",
         "datasources": [],
-        "description": "A robot operation sequence entry defining the motion and tooling parameters for a robot executing a construction step.",
+        "description": "A robot operation record assigning a specific robot to a construction step, tracking calibration state and execution mode.",
         "displayName": "Robot Operation",
         "icon": {
           "color": "#2D72D2",
@@ -1627,6 +1822,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "calibrationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CalibrationStatus",
+            "rid": "ri.RobotOperation.calibrationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RobotOperation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1687,24 +1906,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "lastCalibratedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsActive",
-            "rid": "ri.RobotOperation.isActive",
+            "displayName": "LastCalibratedAt",
+            "rid": "ri.RobotOperation.lastCalibratedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationType",
-            "rid": "ri.RobotOperation.operationType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RobotOperation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RobotOperation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1717,42 +1948,6 @@
             },
             "displayName": "RobotId",
             "rid": "ri.RobotOperation.robotId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "speedMmPerSec": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SpeedMmPerSec",
-            "rid": "ri.RobotOperation.speedMmPerSec",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "timestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "Timestamp",
-            "rid": "ri.RobotOperation.timestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "toolHeadId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ToolHeadId",
-            "rid": "ri.RobotOperation.toolHeadId",
             "status": {
               "type": "active"
             },
@@ -1793,7 +1988,7 @@
     "ThermalSimulation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1802,11 +1997,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "thermalSimulations",
-          "cardinality": "MANY",
-          "displayName": "thermalSimulations",
-          "linkTypeRid": "ri.ThermalSimulation.thermal-sim-validates-deposit.DepositField",
-          "objectTypeApiName": "DepositField",
+          "apiName": "constructionStep",
+          "cardinality": "ONE",
+          "displayName": "constructionStep",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConstructionStep.construction-step-thermal-simulations.ThermalSimulation",
+          "objectTypeApiName": "ConstructionStep",
           "status": "ACTIVE"
         }
       ],
@@ -1814,7 +2010,7 @@
         "aliases": [],
         "apiName": "ThermalSimulation",
         "datasources": [],
-        "description": "A 2-D FDM heat-conduction PDE simulation result capturing thermal behavior during robotic construction.",
+        "description": "A 2-D finite-difference heat-conduction PDE simulation result for thermal analysis of construction materials.",
         "displayName": "Thermal Simulation",
         "icon": {
           "color": "#2D72D2",
@@ -1824,12 +2020,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coolingRateCelsiusPerSec": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ThermalSimulation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "convergenceTolerance": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CoolingRateCelsiusPerSec",
-            "rid": "ri.ThermalSimulation.coolingRateCelsiusPerSec",
+            "displayName": "ConvergenceTolerance",
+            "rid": "ri.ThermalSimulation.convergenceTolerance",
             "status": {
               "type": "active"
             },
@@ -1944,12 +2152,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "timestamp": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ThermalSimulation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ThermalSimulation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "simulatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "Timestamp",
-            "rid": "ri.ThermalSimulation.timestamp",
+            "displayName": "SimulatedAt",
+            "rid": "ri.ThermalSimulation.simulatedAt",
             "status": {
               "type": "active"
             },
@@ -1990,7 +2222,7 @@
     "WeldField": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1999,12 +2231,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "constructionStep",
+          "apiName": "robotOperation",
           "cardinality": "ONE",
-          "displayName": "constructionStep",
+          "displayName": "robotOperation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConstructionStep.weld-field-applied-to-step.WeldField",
-          "objectTypeApiName": "ConstructionStep",
+          "linkTypeRid": "ri.RobotOperation.robot-operation-weld-fields.WeldField",
+          "objectTypeApiName": "RobotOperation",
           "status": "ACTIVE"
         }
       ],
@@ -2012,8 +2244,8 @@
         "aliases": [],
         "apiName": "WeldField",
         "datasources": [],
-        "description": "A material-process field representing welding parameters and bead geometry for joining structural elements.",
-        "displayName": "Weld Material-Process Field",
+        "description": "A weld material-process field tracking weld parameters, qualified procedures, and thermal input for robotic welding operations.",
+        "displayName": "Weld Field",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2022,12 +2254,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "beadCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "BeadCount",
-            "rid": "ri.WeldField.beadCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WeldField.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2040,18 +2272,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.WeldField.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "currentAmperage": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CurrentAmperage",
-            "rid": "ri.WeldField.currentAmperage",
             "status": {
               "type": "active"
             },
@@ -2106,24 +2326,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isQualified": {
+          "heatAffectedZoneDepth": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsQualified",
-            "rid": "ri.WeldField.isQualified",
+            "displayName": "HeatAffectedZoneDepth",
+            "rid": "ri.WeldField.heatAffectedZoneDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "timestamp": {
+          "isProcedureQualified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsProcedureQualified",
+            "rid": "ri.WeldField.isProcedureQualified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WeldField.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qualifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "Timestamp",
-            "rid": "ri.WeldField.timestamp",
+            "displayName": "QualifiedAt",
+            "rid": "ri.WeldField.qualifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WeldField.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "thermalInputJoules": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ThermalInputJoules",
+            "rid": "ri.WeldField.thermalInputJoules",
             "status": {
               "type": "active"
             },
@@ -2154,24 +2422,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "voltage": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Voltage",
-            "rid": "ri.WeldField.voltage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "weldType": {
+          "weldProcedureId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WeldType",
-            "rid": "ri.WeldField.weldType",
+            "displayName": "WeldProcedureId",
+            "rid": "ri.WeldField.weldProcedureId",
             "status": {
               "type": "active"
             },
@@ -2184,54 +2440,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tatekataRoboticConstructionGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tatekataRoboticConstructionGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tatekata-robotic-construction-to-repository-anchor.ConstructionStep",
+          "objectTypeApiName": "ConstructionStep",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tatekataRoboticConstructionDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tatekataRoboticConstructionDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tatekata-robotic-construction-to-canonical-parent.ConstructionStep",
+          "objectTypeApiName": "ConstructionStep",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTatekata",
-    "description": "Ontology for robotic construction process math covering concrete-deposition and weld material-process fields, thermal simulation, and robot operation sequences for the giemon factory build.",
+    "description": "Ontology for robotic construction process math covering 4D construction steps, robot operations, concrete-deposition and weld material-process fields, thermal simulation, and process fixtures for the",
     "displayName": "Tatekata Robotic Construction Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tatekata-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

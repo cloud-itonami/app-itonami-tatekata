@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tatekata under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objConstructionStep = defineObject({
   apiName: "ConstructionStep",
   displayName: "Construction Step",
   pluralDisplayName: "Construction Steps",
-  description: "A single 4D construction step in the robotic build sequence, assigning a robot to execute material deposition or welding at a spatial location.",
+  description: "A 4D construction step in the giemon factory robotic build sequence, tracking spatial coordinates, timing, and assigned robot.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,12 +138,15 @@ export const objConstructionStep = defineObject({
     xCoordinate: dbl(),
     yCoordinate: dbl(),
     zCoordinate: dbl(),
-    assignedRobotId: str(),
+    durationSeconds: int(),
     isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +156,22 @@ export const objRobotOperation = defineObject({
   apiName: "RobotOperation",
   displayName: "Robot Operation",
   pluralDisplayName: "Robot Operations",
-  description: "A robot operation sequence entry defining the motion and tooling parameters for a robot executing a construction step.",
+  description: "A robot operation record assigning a specific robot to a construction step, tracking calibration state and execution mode.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     robotId: str(),
-    operationType: str(),
-    toolHeadId: str(),
-    speedMmPerSec: dbl(),
-    isActive: bool(),
-    timestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    calibrationStatus: str(),
+    lastCalibratedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,24 +179,26 @@ export const objRobotOperation = defineObject({
 
 export const objDepositField = defineObject({
   apiName: "DepositField",
-  displayName: "Concrete Deposition Field",
-  pluralDisplayName: "Concrete Deposition Fields",
-  description: "A material-process field representing concrete deposition parameters and spatial distribution for 3D printing-style construction.",
+  displayName: "Deposit Field",
+  pluralDisplayName: "Deposit Fields",
+  description: "A concrete-deposition material-process field tracking flow rate, pressure, and deposition quality for robotic concrete placement.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    layerHeightMm: dbl(),
-    extrusionWidthMm: dbl(),
-    flowRateLitersPerMin: dbl(),
-    totalLayers: int(),
+    flowRateLitersPerSecond: dbl(),
+    pressureMegapascals: dbl(),
+    depositionQuality: str(),
     isCalibrated: bool(),
-    timestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    calibratedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,24 +206,26 @@ export const objDepositField = defineObject({
 
 export const objWeldField = defineObject({
   apiName: "WeldField",
-  displayName: "Weld Material-Process Field",
-  pluralDisplayName: "Weld Material-Process Fields",
-  description: "A material-process field representing welding parameters and bead geometry for joining structural elements.",
+  displayName: "Weld Field",
+  pluralDisplayName: "Weld Fields",
+  description: "A weld material-process field tracking weld parameters, qualified procedures, and thermal input for robotic welding operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    weldType: str(),
-    currentAmperage: dbl(),
-    voltage: dbl(),
-    beadCount: int(),
-    isQualified: bool(),
-    timestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    weldProcedureId: str(),
+    thermalInputJoules: dbl(),
+    isProcedureQualified: bool(),
+    qualifiedAt: ts(),
+    heatAffectedZoneDepth: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,7 +235,7 @@ export const objThermalSimulation = defineObject({
   apiName: "ThermalSimulation",
   displayName: "Thermal Simulation",
   pluralDisplayName: "Thermal Simulations",
-  description: "A 2-D FDM heat-conduction PDE simulation result capturing thermal behavior during robotic construction.",
+  description: "A 2-D finite-difference heat-conduction PDE simulation result for thermal analysis of construction materials.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -193,13 +244,16 @@ export const objThermalSimulation = defineObject({
     gridSizeX: int(),
     gridSizeY: int(),
     maxTemperatureCelsius: dbl(),
-    coolingRateCelsiusPerSec: dbl(),
+    convergenceTolerance: dbl(),
     isConverged: bool(),
-    timestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    simulatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,27 +263,30 @@ export const objProcessFixture = defineObject({
   apiName: "ProcessFixture",
   displayName: "Process Fixture",
   pluralDisplayName: "Process Fixtures",
-  description: "A synthetic or real process data fixture used for test coverage and validation of construction process math.",
+  description: "A process fixture record used to hold and position materials during robotic construction steps.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    fixtureName: str(),
-    isSynthetic: bool(),
-    dataPointCount: int(),
-    timestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fixtureType: str(),
+    loadCapacityKg: dbl(),
+    isInUse: bool(),
+    lastInspectedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkStepAssignedRobotOperation = defineLink({
-  apiName: "stepAssignedRobotOperation",
+export const linkConstructionStepRobotOperations = defineLink({
+  apiName: "constructionStepRobotOperations",
   one: {
     object: objConstructionStep,
     metadata: {
@@ -251,10 +308,10 @@ export const linkStepAssignedRobotOperation = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDepositFieldUsedByStep = defineLink({
-  apiName: "depositFieldUsedByStep",
+export const linkRobotOperationDepositFields = defineLink({
+  apiName: "robotOperationDepositFields",
   one: {
-    object: objConstructionStep,
+    object: objRobotOperation,
     metadata: {
       apiName: "depositFields",
       displayName: "depositFields",
@@ -265,19 +322,19 @@ export const linkDepositFieldUsedByStep = defineLink({
   toMany: {
     object: objDepositField,
     metadata: {
-      apiName: "constructionStep",
-      displayName: "constructionStep",
-      pluralDisplayName: "constructionStep",
+      apiName: "robotOperation",
+      displayName: "robotOperation",
+      pluralDisplayName: "robotOperation",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWeldFieldAppliedToStep = defineLink({
-  apiName: "weldFieldAppliedToStep",
+export const linkRobotOperationWeldFields = defineLink({
+  apiName: "robotOperationWeldFields",
   one: {
-    object: objConstructionStep,
+    object: objRobotOperation,
     metadata: {
       apiName: "weldFields",
       displayName: "weldFields",
@@ -288,6 +345,29 @@ export const linkWeldFieldAppliedToStep = defineLink({
   toMany: {
     object: objWeldField,
     metadata: {
+      apiName: "robotOperation",
+      displayName: "robotOperation",
+      pluralDisplayName: "robotOperation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkConstructionStepThermalSimulations = defineLink({
+  apiName: "constructionStepThermalSimulations",
+  one: {
+    object: objConstructionStep,
+    metadata: {
+      apiName: "thermalSimulations",
+      displayName: "thermalSimulations",
+      pluralDisplayName: "thermalSimulations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objThermalSimulation,
+    metadata: {
       apiName: "constructionStep",
       displayName: "constructionStep",
       pluralDisplayName: "constructionStep",
@@ -297,37 +377,14 @@ export const linkWeldFieldAppliedToStep = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkThermalSimValidatesDeposit = defineLink({
-  apiName: "thermalSimValidatesDeposit",
-  one: {
-    object: objThermalSimulation,
-    metadata: {
-      apiName: "thermalSimulations",
-      displayName: "thermalSimulations",
-      pluralDisplayName: "thermalSimulations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objDepositField,
-    metadata: {
-      apiName: "depositField",
-      displayName: "depositField",
-      pluralDisplayName: "depositField",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProcessFixtureCoversStep = defineLink({
-  apiName: "processFixtureCoversStep",
+export const linkProcessFixtureConstructionSteps = defineLink({
+  apiName: "processFixtureConstructionSteps",
   one: {
     object: objProcessFixture,
     metadata: {
-      apiName: "coveredSteps",
-      displayName: "coveredSteps",
-      pluralDisplayName: "coveredSteps",
+      apiName: "constructionSteps",
+      displayName: "constructionSteps",
+      pluralDisplayName: "constructionSteps",
       visibility: "NORMAL",
     },
   },
@@ -343,17 +400,63 @@ export const linkProcessFixtureCoversStep = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tatekataRoboticConstructionToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tatekataRoboticConstructionGovernedRecords",
+      displayName: "tatekataRoboticConstructionGovernedRecords",
+      pluralDisplayName: "tatekataRoboticConstructionGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConstructionStep,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "tatekataRoboticConstructionToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tatekataRoboticConstructionDomainItems",
+      displayName: "tatekataRoboticConstructionDomainItems",
+      pluralDisplayName: "tatekataRoboticConstructionDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConstructionStep,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionAssignRobotToStep = defineCreateObjectAction({
-  objectType: objConstructionStep,
+  objectType: objRobotOperation,
   apiName: "assign-robot-to-step",
   displayName: "Assign Robot to Step",
-  description: "Assigns a robot to a construction step by setting the assignedRobotId property and marking the step as ready for execution.",
+  description: "Assigns a robot to a construction step, setting calibration status and execution mode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    stepIndex: reqInt(),
-    xCoordinate: reqDbl(),
-    yCoordinate: reqDbl(),
+    robotId: reqStr(),
+    calibrationStatus: reqStr(),
+    lastCalibratedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -366,51 +469,13 @@ export const actionCalibrateDepositField = defineCreateObjectAction({
   objectType: objDepositField,
   apiName: "calibrate-deposit-field",
   displayName: "Calibrate Deposit Field",
-  description: "Marks a concrete deposition field as calibrated after parameter validation, enabling it for use in construction steps.",
+  description: "Calibrates a concrete-deposition field by updating flow rate, pressure, and calibration status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    layerHeightMm: reqDbl(),
-    extrusionWidthMm: reqDbl(),
-    flowRateLitersPerMin: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionQualifyWeldProcedure = defineCreateObjectAction({
-  objectType: objWeldField,
-  apiName: "qualify-weld-procedure",
-  displayName: "Qualify Weld Procedure",
-  description: "Marks a weld material-process field as qualified after passing welding procedure qualification testing.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    weldType: reqStr(),
-    currentAmperage: reqDbl(),
-    voltage: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunThermalSimulation = defineCreateObjectAction({
-  objectType: objThermalSimulation,
-  apiName: "run-thermal-simulation",
-  displayName: "Run Thermal Simulation",
-  description: "Triggers execution of the 2-D FDM heat-conduction PDE solver for a given deposit field configuration.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    gridSizeX: reqInt(),
-    gridSizeY: reqInt(),
-    maxTemperatureCelsius: reqDbl(),
+    flowRateLitersPerSecond: reqDbl(),
+    pressureMegapascals: reqDbl(),
+    depositionQuality: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,13 +488,51 @@ export const actionCompleteConstructionStep = defineCreateObjectAction({
   objectType: objConstructionStep,
   apiName: "complete-construction-step",
   displayName: "Complete Construction Step",
-  description: "Marks a construction step as completed after all robot operations and material processes have been verified.",
+  description: "Marks a construction step as completed and records the completion timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     stepIndex: reqInt(),
     xCoordinate: reqDbl(),
     yCoordinate: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionQualifyWeldProcedure = defineCreateObjectAction({
+  objectType: objWeldField,
+  apiName: "qualify-weld-procedure",
+  displayName: "Qualify Weld Procedure",
+  description: "Qualifies a weld procedure by setting qualification status and recording thermal input parameters.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    weldProcedureId: reqStr(),
+    thermalInputJoules: reqDbl(),
+    isProcedureQualified: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunThermalSimulation = defineCreateObjectAction({
+  objectType: objThermalSimulation,
+  apiName: "run-thermal-simulation",
+  displayName: "Run Thermal Simulation",
+  description: "Initiates a 2-D FDM heat-conduction PDE simulation with specified grid size and convergence tolerance.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    gridSizeX: reqInt(),
+    gridSizeY: reqInt(),
+    maxTemperatureCelsius: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

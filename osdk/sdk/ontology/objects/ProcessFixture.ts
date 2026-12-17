@@ -17,35 +17,38 @@ import type {
 
 export namespace ProcessFixture {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dataPointCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fixtureName'
+    | 'fixtureType'
     | 'governanceStatus'
-    | 'isSynthetic'
-    | 'timestamp'
+    | 'isInUse'
+    | 'lastInspectedAt'
+    | 'loadCapacityKg'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredSteps: ConstructionStep.ObjectSet;
+    readonly constructionSteps: ConstructionStep.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DataPointCount'
+     *   display name: 'CreatedAt'
      */
-    readonly dataPointCount: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +70,9 @@ export namespace ProcessFixture {
     /**
      *   property status: active
      *
-     *   display name: 'FixtureName'
+     *   display name: 'FixtureType'
      */
-    readonly fixtureName: $PropType['string'] | undefined;
+    readonly fixtureType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace ProcessFixture {
     /**
      *   property status: active
      *
-     *   display name: 'IsSynthetic'
+     *   display name: 'IsInUse'
      */
-    readonly isSynthetic: $PropType['boolean'] | undefined;
+    readonly isInUse: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Timestamp'
+     *   display name: 'LastInspectedAt'
      */
-    readonly timestamp: $PropType['timestamp'] | undefined;
+    readonly lastInspectedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LoadCapacityKg'
+     */
+    readonly loadCapacityKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ProcessFixture extends $ObjectTypeDefinition {
     strictProps: ProcessFixture.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcessFixture';
-    description: 'A synthetic or real process data fixture used for test coverage and validation of construction process math.';
+    description: 'A process fixture record used to hold and position materials during robotic construction steps.';
     displayName: 'Process Fixture';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface ProcessFixture extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredSteps: $ObjectMetadata.Link<ConstructionStep, true>;
+      constructionSteps: $ObjectMetadata.Link<ConstructionStep, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,15 @@ export interface ProcessFixture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DataPointCount'
+       *   display name: 'CreatedAt'
        */
-      dataPointCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +205,9 @@ export interface ProcessFixture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FixtureName'
+       *   display name: 'FixtureType'
        */
-      fixtureName: $PropertyDef<'string', 'nullable', 'single'>;
+      fixtureType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface ProcessFixture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSynthetic'
+       *   display name: 'IsInUse'
        */
-      isSynthetic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isInUse: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Timestamp'
+       *   display name: 'LastInspectedAt'
        */
-      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastInspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LoadCapacityKg'
+       */
+      loadCapacityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
